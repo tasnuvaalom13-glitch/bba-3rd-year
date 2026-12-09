@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student profile and study preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Student display name" },
+        "email": { "type": "string", "description": "Student email address" },
+        "photoUrl": { "type": "string", "description": "Profile avatar URL" },
+        "dailyGoalMinutes": { "type": "integer", "description": "Daily study target in minutes" },
+        "preferredSourceMode": { "type": "string", "enum": ["SMART", "BOOK", "AI_KNOWLEDGE"] },
+        "totalStudyMinutes": { "type": "integer", "description": "Cumulative study minutes" },
+        "totalQuestionsAsked": { "type": "integer", "description": "Total AI/math/exam questions asked" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "displayName", "dailyGoalMinutes", "preferredSourceMode", "totalStudyMinutes", "totalQuestionsAsked", "createdAt", "updatedAt"]
+    },
+    "SubjectProgress": {
+      "title": "SubjectProgress",
+      "description": "Per-subject chapter structure and completion tracking",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subjectCode": { "type": "string" },
+        "completedChapters": { "type": "array" },
+        "customChapters": { "type": "array" },
+        "studyMinutes": { "type": "integer" },
+        "questionsSolved": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subjectCode", "completedChapters", "customChapters", "studyMinutes", "questionsSolved", "createdAt", "updatedAt"]
+    },
+    "StudyBook": {
+      "title": "StudyBook",
+      "description": "Uploaded textbook, note, syllabus, or question paper metadata",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subjectCode": { "type": "string" },
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "edition": { "type": "string" },
+        "chapter": { "type": "string" },
+        "docType": { "type": "string", "enum": ["PDF", "IMAGE", "NOTE", "SYLLABUS", "QUESTION_PAPER"] },
+        "totalPages": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "summaryBangla": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subjectCode", "title", "docType", "totalPages", "chunkCount", "createdAt", "updatedAt"]
+    },
+    "BookChunk": {
+      "title": "BookChunk",
+      "description": "Extracted indexed textbook chunk with page reference",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookId": { "type": "string" },
+        "bookTitle": { "type": "string" },
+        "subjectCode": { "type": "string" },
+        "chapter": { "type": "string" },
+        "pageNumber": { "type": "integer" },
+        "chunkIndex": { "type": "integer" },
+        "content": { "type": "string" },
+        "keywords": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bookId", "bookTitle", "subjectCode", "pageNumber", "chunkIndex", "content", "keywords", "createdAt"]
+    },
+    "SavedStudyItem": {
+      "title": "SavedStudyItem",
+      "description": "Personal notes, saved AI/book answers, solved math problems, and bookmarked questions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["NOTE", "SAVED_ANSWER", "MATH_SOLUTION", "BOOKMARK_QUESTION"] },
+        "subjectCode": { "type": "string" },
+        "chapter": { "type": "string" },
+        "title": { "type": "string" },
+        "question": { "type": "string" },
+        "content": { "type": "string" },
+        "sourceMode": { "type": "string" },
+        "citations": { "type": "string" },
+        "bookmarked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemType", "subjectCode", "title", "content", "bookmarked", "createdAt", "updatedAt"]
+    },
+    "QuizResultRecord": {
+      "title": "QuizResultRecord",
+      "description": "Completed AI quiz and model test scores with weak topic insights",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subjectCode": { "type": "string" },
+        "chapter": { "type": "string" },
+        "mode": { "type": "string", "enum": ["QUIZ", "MODEL_TEST"] },
+        "questionCount": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "scorePercent": { "type": "integer" },
+        "weakTopics": { "type": "array" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subjectCode", "mode", "questionCount", "correctCount", "scorePercent", "weakTopics", "durationSeconds", "createdAt"]
+    },
+    "RecentActivityRecord": {
+      "title": "RecentActivityRecord",
+      "description": "Recent student study actions and questions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "section": { "type": "string" },
+        "subjectCode": { "type": "string" },
+        "title": { "type": "string" },
+        "preview": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "section", "subjectCode", "title", "createdAt"]
+    },
+    "BookmarkedFormula": {
+      "title": "BookmarkedFormula",
+      "description": "Bookmarked formula reference for quick revision",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "formulaId": { "type": "string" },
+        "subjectCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "formulaId", "subjectCode", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated student profile and global preferences"
+    },
+    "/users/{userId}/subjectProgress/{subjectCode}": {
+      "schema": { "$ref": "#/entities/SubjectProgress" },
+      "description": "Subject-wise chapter structure and study progress"
+    },
+    "/users/{userId}/books/{bookId}": {
+      "schema": { "$ref": "#/entities/StudyBook" },
+      "description": "Uploaded PDF textbooks, notes, syllabi, and question papers"
+    },
+    "/users/{userId}/bookChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/BookChunk" },
+      "description": "Indexed text chunks extracted from uploaded study books"
+    },
+    "/users/{userId}/savedItems/{itemId}": {
+      "schema": { "$ref": "#/entities/SavedStudyItem" },
+      "description": "Saved answers, solved math solutions, bookmarks, and personal notes"
+    },
+    "/users/{userId}/quizResults/{resultId}": {
+      "schema": { "$ref": "#/entities/QuizResultRecord" },
+      "description": "Quiz and exam preparation attempt scores and weak topics"
+    },
+    "/users/{userId}/recentActivity/{activityId}": {
+      "schema": { "$ref": "#/entities/RecentActivityRecord" },
+      "description": "Recent questions and learning timeline"
+    },
+    "/users/{userId}/bookmarkedFormulas/{formulaId}": {
+      "schema": { "$ref": "#/entities/BookmarkedFormula" },
+      "description": "User-bookmarked accounting and finance formulas"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "BBA Accounting AI",
+  "description": "AI-powered Bengali accounting tutor, step-by-step math solver, textbook RAG assistant, formula library, and exam preparation platform for National University Bangladesh BBA Honours 3rd Year Accounting students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
